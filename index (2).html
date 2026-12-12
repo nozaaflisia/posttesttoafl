@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Test TOAFL - 150 Soal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:10px}
+.container{max-width:800px;margin:0 auto;background:#fff;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,0.2);overflow:hidden}
+.header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:20px;text-align:center}
+.header h1{font-size:22px;margin-bottom:5px}
+.header p{font-size:14px;opacity:0.9}
+.info-bar{background:#f8f9fa;padding:15px;border-bottom:2px solid #e9ecef;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.info-item{font-size:13px;color:#495057}
+.info-item strong{color:#2a5298}
+.timer{background:#dc3545;color:#fff;padding:8px 15px;border-radius:20px;font-weight:bold;font-size:14px}
+.timer.warning{background:#ffc107;color:#000}
+.timer.danger{background:#dc3545;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.form-section{padding:20px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;margin-bottom:5px;font-weight:bold;color:#495057;font-size:14px}
+.form-group input,.form-group select{width:100%;padding:12px;border:2px solid #dee2e6;border-radius:8px;font-size:14px}
+.btn{padding:12px 25px;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:#2a5298;color:#fff;width:100%}
+.btn-primary:hover{background:#1e3c72}
+.btn-success{background:#28a745;color:#fff}
+.btn-warning{background:#ffc107;color:#000}
+.btn-danger{background:#dc3545;color:#fff}
+.btn-secondary{background:#6c757d;color:#fff}
+.btn-info{background:#17a2b8;color:#fff}
+.btn-audio{background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;padding:15px 25px;font-size:16px;width:100%;margin:10px 0}
+.btn-audio:hover{background:linear-gradient(135deg,#c0392b,#a93226)}
+.btn-audio.playing{background:linear-gradient(135deg,#27ae60,#229954);animation:audioPulse 1.5s infinite}
+.btn-text{background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;padding:12px 20px;font-size:14px;width:100%;margin:8px 0}
+@keyframes audioPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.question-container{padding:20px;display:none}
+.question-container.active{display:block}
+.progress-bar{background:#e9ecef;height:8px;border-radius:4px;margin-bottom:20px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,#28a745,#20c997);height:100%;transition:width 0.3s}
+.section-title{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:15px;border-radius:10px;margin-bottom:20px;text-align:center}
+.section-title h2{font-size:18px;margin-bottom:5px}
+.section-title p{font-size:13px;opacity:0.9}
+.question-box{background:#f8f9fa;border:2px solid #dee2e6;border-radius:10px;padding:15px;margin-bottom:15px}
+.question-number{background:#2a5298;color:#fff;padding:5px 12px;border-radius:15px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:10px}
+.question-text{font-size:18px;color:#212529;margin-bottom:15px;line-height:2;font-weight:500;text-align:right;direction:rtl;font-family:'Traditional Arabic','Amiri',serif}
+.audio-box{background:linear-gradient(135deg,#fff5e6,#ffe8cc);border:3px solid #ff9800;border-radius:12px;padding:20px;margin-bottom:15px;text-align:center}
+.audio-box .audio-icon{font-size:40px;margin-bottom:10px}
+.audio-box .audio-title{font-weight:bold;color:#e65100;margin-bottom:10px;font-size:16px}
+.audio-box .audio-info{font-size:12px;color:#666;margin-top:10px;line-height:1.5}
+.audio-controls{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.audio-controls button{flex:1;min-width:120px}
+.dialog-text{background:#fff;padding:15px;border-radius:8px;margin-top:10px;text-align:right;direction:rtl;font-size:18px;line-height:2.2;font-family:'Traditional Arabic','Amiri',serif;border:2px dashed #ff9800;display:none}
+.dialog-text.show{display:block}
+.dialog-line{margin:8px 0;padding:5px 10px;border-radius:5px}
+.dialog-line.speaker1{background:#e3f2fd;border-right:4px solid #2196f3}
+.dialog-line.speaker2{background:#fce4ec;border-right:4px solid #e91e63}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;padding:12px;background:#fff;border:2px solid #dee2e6;border-radius:8px;cursor:pointer;transition:all 0.2s;text-align:right;direction:rtl}
+.option:hover{border-color:#2a5298;background:#f0f4ff}
+.option input{margin-left:10px;width:18px;height:18px;cursor:pointer}
+.option label{cursor:pointer;flex:1;font-size:16px;line-height:1.8;font-family:'Traditional Arabic','Amiri',serif}
+.option.selected{border-color:#28a745;background:#d4edda}
+.reading-box{background:#fff3cd;border:2px solid #ffc107;border-radius:10px;padding:15px;margin-bottom:15px}
+.reading-box .arabic-text{font-size:20px;text-align:right;direction:rtl;line-height:2.2;background:#fff;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #ffc107;font-family:'Traditional Arabic','Amiri',serif}
+.nav-buttons{display:flex;justify-content:space-between;gap:10px;padding:20px;border-top:2px solid #e9ecef;background:#f8f9fa}
+.nav-buttons .btn{flex:1;font-size:14px;padding:10px}
+.question-nav{padding:15px;background:#f8f9fa;border-top:1px solid #e9ecef;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.q-nav-btn{padding:8px;border:1px solid #dee2e6;background:#fff;border-radius:5px;cursor:pointer;font-size:11px;text-align:center}
+.q-nav-btn.answered{background:#28a745;color:#fff;border-color:#28a745}
+.q-nav-btn.current{background:#2a5298;color:#fff;border-color:#2a5298;font-weight:bold}
+.result-container{padding:20px;display:none;text-align:center}
+.result-container.active{display:block}
+.result-box{background:linear-gradient(135deg,#28a745,#20c997);color:#fff;padding:30px;border-radius:15px;margin-bottom:20px}
+.result-box h2{font-size:28px;margin-bottom:10px}
+.score{font-size:60px;font-weight:bold;margin:20px 0}
+.result-detail{text-align:right;background:#f8f9fa;padding:15px;border-radius:10px;margin-top:15px}
+.result-detail p{margin:8px 0;font-size:14px}
+.action-buttons{display:flex;flex-direction:column;gap:10px}
+.action-buttons .btn{width:100%}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;justify-content:center;align-items:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:#fff;border-radius:15px;padding:25px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto}
+.modal h3{margin-bottom:15px;color:#2a5298}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:bold;margin-right:5px}
+.status-correct{background:#d4edda;color:#155724}
+.status-wrong{background:#f8d7da;color:#721c24}
+.warning-box{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;border-radius:8px;margin:15px 0}
+.warning-box p{font-size:13px;color:#856404;margin-bottom:5px}
+.warning-box ul{font-size:13px;color:#856404;margin-right:20px;margin-bottom:8px}
+.tts-status{padding:10px;border-radius:8px;margin:10px 0;font-size:13px;text-align:center}
+.tts-status.success{background:#d4edda;color:#155724}
+.tts-status.error{background:#f8d7da;color:#721c24}
+.tts-status.warning{background:#fff3cd;color:#856404}
+.instruction-box{background:#e7f3ff;border:2px solid #0d6efd;border-radius:10px;padding:15px;margin:15px 0}
+.instruction-box h3{color:#0d6efd;margin-bottom:10px;font-size:16px}
+.instruction-box ol{margin-right:20px;font-size:13px;color:#084298;line-height:1.8}
+@media(max-width:600px){
+.question-nav{grid-template-columns:repeat(8,1fr)}
+.header h1{font-size:18px}
+.score{font-size:48px}
+.audio-controls{flex-direction:column}
+.audio-controls button{width:100%}
+.question-text,.option label,.dialog-text{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>📝 POST-TEST TOAFL</h1>
+<p>Test of Arabic as a Foreign Language - 150 Soal</p>
+</div>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="form-section">
+<h2 style="margin-bottom:15px;color:#2a5298">📋 Data Peserta</h2>
+<div class="form-group">
+<label>Nama Lengkap *</label>
+<input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+</div>
+<div class="form-group">
+<label>NIM *</label>
+<input type="text" id="nim" placeholder="Masukkan NIM" required>
+</div>
+<div class="form-group">
+<label>Kelas/Semester</label>
+<input type="text" id="kelas" placeholder="Contoh: PAI 3A">
+</div>
+<div class="form-group">
+<label>Nama Dosen</label>
+<input type="text" id="dosen" placeholder="Nama dosen pengampu">
+</div>
+
+<div id="ttsStatus" class="tts-status"></div>
+
+<div class="instruction-box">
+<h3>📖 Petunjuk Pengerjaan</h3>
+<ol>
+<li>Test ini terdiri dari <strong>150 soal</strong> dengan waktu <strong>115 menit</strong></li>
+<li><strong>Bagian 1</strong>: فهم المسموع (Listening) - 50 soal, 35 menit</li>
+<li><strong>Bagian 2</strong>: فهم التراكيب (Grammar) - 50 soal, 25 menit</li>
+<li><strong>Bagian 3</strong>: فهم المقروء (Reading) - 50 soal, 55 menit</li>
+<li>🎧 Untuk soal listening, klik tombol <strong>"▶️ PUTAR AUDIO"</strong> untuk mendengar dialog</li>
+<li>📖 Jika audio tidak berbunyi, klik <strong>"📖 LIHAT TEKS DIALOG"</strong> untuk membaca dialog</li>
+<li>🔁 Audio bisa diputar ulang beberapa kali</li>
+<li>Jawaban tersimpan otomatis</li>
+</ol>
+</div>
+
+<div class="warning-box">
+<p><strong>⚠️ Agar Audio Arab Berbunyi:</strong></p>
+<ul>
+<li>Gunakan browser <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong></li>
+<li>Pastikan <strong>volume HP/laptop dinyalakan</strong></li>
+<li>Untuk HP Android: Settings → Additional Settings → Text-to-Speech → Install suara Arab</li>
+<li>Untuk iPhone: Settings → Accessibility → Spoken Content → Download Arabic voice</li>
+<li>Jika tetap tidak ada suara, gunakan tombol "Lihat Teks Dialog"</li>
+</ul>
+</div>
+
+<button class="btn btn-primary" onclick="mulaiTest()">🚀 MULAI TEST</button>
+</div>
+
+<!-- TEST SECTION -->
+<div id="testSection" style="display:none">
+<div class="info-bar">
+<div class="info-item"><strong id="infoNama">-</strong></div>
+<div class="info-item">Soal: <strong id="infoSoal">1/150</strong></div>
+<div class="timer" id="timer">115:00</div>
+</div>
+
+<div class="question-container active" id="questionContainer">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div id="questionContent"></div>
+</div>
+
+<div class="nav-buttons">
+<button class="btn btn-secondary" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+<button class="btn btn-warning" onclick="showNavModal()">📋 Navigasi</button>
+<button class="btn btn-primary" onclick="nextQuestion()">Selanjutnya ➡️</button>
+</div>
+
+<div class="question-nav" id="questionNav"></div>
+
+<div style="padding:15px;border-top:2px solid #e9ecef;background:#f8f9fa">
+<button class="btn btn-success" style="width:100%" onclick="konfirmasiSubmit()">✅ SELESAI & KIRIM JAWABAN</button>
+</div>
+</div>
+
+<!-- RESULT SECTION -->
+<div id="resultSection" class="result-container">
+<div class="result-box">
+<h2>✅ Test Selesai!</h2>
+<div class="score" id="finalScore">0</div>
+<p style="font-size:16px">Nilai Anda</p>
+</div>
+<div class="result-detail">
+<p><strong>Nama:</strong> <span id="rNama"></span></p>
+<p><strong>NIM:</strong> <span id="rNim"></span></p>
+<p><strong>Kelas:</strong> <span id="rKelas"></span></p>
+<p><strong>Dosen:</strong> <span id="rDosen"></span></p>
+<p><strong>Benar:</strong> <span id="rBenar"></span>/150</p>
+<p><strong>Waktu Selesai:</strong> <span id="rWaktu"></span></p>
+<hr style="margin:15px 0">
+<p><strong>📊 Detail Per Bagian:</strong></p>
+<p>• 🎧 فهم المسموع (Listening): <span id="rBag1"></span>/50</p>
+<p>• 📖 فهم التراكيب (Grammar): <span id="rBag2"></span>/50</p>
+<p>• 📚 فهم المقروء (Reading): <span id="rBag3"></span>/50</p>
+</div>
+<div class="action-buttons" style="margin-top:20px">
+<button class="btn btn-success" onclick="shareToWhatsApp()">📱 Kirim ke Dosen via WhatsApp</button>
+<button class="btn btn-primary" onclick="downloadResult()">💾 Download Hasil (TXT)</button>
+<button class="btn btn-secondary" onclick="downloadJSON()">📄 Download Detail (JSON)</button>
+<button class="btn btn-warning" onclick="reviewAnswers()">🔍 Review Jawaban</button>
+</div>
+</div>
+</div>
+
+<!-- MODAL NAVIGASI -->
+<div class="modal" id="navModal">
+<div class="modal-content">
+<h3>📋 Navigasi Soal</h3>
+<p style="font-size:13px;color:#6c757d;margin-bottom:15px">Klik nomor soal untuk loncat</p>
+<div id="navGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:15px"></div>
+<button class="btn btn-primary" onclick="closeNavModal()">Tutup</button>
+</div>
+</div>
+
+<!-- MODAL KONFIRMASI -->
+<div class="modal" id="confirmModal">
+<div class="modal-content">
+<h3>⚠️ Konfirmasi Submit</h3>
+<p id="confirmText" style="margin:15px 0;color:#495057"></p>
+<div style="display:flex;gap:10px">
+<button class="btn btn-secondary" style="flex:1" onclick="closeConfirmModal()">Kembali</button>
+<button class="btn btn-success" style="flex:1" onclick="submitTest()">Ya, Kirim</button>
+</div>
+</div>
+</div>
+
+<script>
+// ============ TEXT-TO-SPEECH ENGINE YANG DIPERBAIKI ============
+let ttsReady = false;
+let maleVoice = null;
+let femaleVoice = null;
+let arabicVoice = null;
+
+function checkTTS(){
+const statusEl = document.getElementById('ttsStatus');
+
+if(!('speechSynthesis' in window)){
+statusEl.className = 'tts-status error';
+statusEl.innerHTML = '❌ Browser tidak mendukung Text-to-Speech. Gunakan Chrome/Edge. Anda tetap bisa mengerjakan dengan tombol "Lihat Teks Dialog".';
+return false;
+}
+
+const loadVoices = () => {
+const voices = speechSynthesis.getVoices();
+if(voices.length === 0){
+statusEl.className = 'tts-status warning';
+statusEl.innerHTML = '⏳ Memuat suara... Mohon tunggu sebentar.';
+return;
+}
+
+// Cari voice Arab dengan prioritas
+arabicVoice = voices.find(v => v.lang === 'ar-SA') ||
+              voices.find(v => v.lang.startsWith('ar-')) ||
+              voices.find(v => v.lang === 'ar') ||
+              voices.find(v => v.name.toLowerCase().includes('arabic')) ||
+              voices.find(v => v.name.toLowerCase().includes('arab'));
+
+if(arabicVoice){
+statusEl.className = 'tts-status success';
+statusEl.innerHTML = `✅ Audio Arab siap! Voice: <strong>${arabicVoice.name}</strong>`;
+maleVoice = arabicVoice;
+femaleVoice = arabicVoice;
+ttsReady = true;
+} else {
+statusEl.className = 'tts-status warning';
+statusEl.innerHTML = '⚠️ Voice Arab tidak ditemukan. Audio akan menggunakan suara default. Silakan gunakan tombol "Lihat Teks Dialog" untuk membaca dialog.';
+// Gunakan voice default sebagai fallback
+if(voices.length > 0){
+arabicVoice = voices[0];
+maleVoice = voices[0];
+femaleVoice = voices[0];
+ttsReady = true;
+}
+}
+};
+
+loadVoices();
+speechSynthesis.onvoiceschanged = loadVoices;
+
+// Fallback: jika setelah 2 detik belum ada voice, gunakan default
+setTimeout(() => {
+if(!ttsReady && speechSynthesis.getVoices().length > 0){
+loadVoices();
+}
+}, 2000);
+
+return true;
+}
+
+// Fungsi untuk membacakan dialog dengan 2 suara berbeda
+function speakDialog(dialogLines, onEnd){
+speechSynthesis.cancel();
+
+let currentIndex = 0;
+
+function speakNext(){
+if(currentIndex >= dialogLines.length){
+if(onEnd) onEnd();
+updateAudioButton(false);
+return;
+}
+
+const line = dialogLines[currentIndex];
+const utterance = new SpeechSynthesisUtterance(line.text);
+utterance.lang = 'ar-SA';
+utterance.rate = 0.85;
+utterance.volume = 1;
+
+// Bedakan intonasi untuk 2 pembicara
+if(line.speaker === 1){
+utterance.pitch = 0.85; // Suara laki-laki (lebih rendah)
+} else {
+utterance.pitch = 1.2; // Suara perempuan (lebih tinggi)
+}
+
+if(arabicVoice) utterance.voice = arabicVoice;
+
+utterance.onend = () => {
+currentIndex++;
+setTimeout(speakNext, 500); // Jeda 0.5 detik
+};
+
+utterance.onerror = (e) => {
+console.error('TTS Error:', e);
+currentIndex++;
+setTimeout(speakNext, 100);
+};
+
+speechSynthesis.speak(utterance);
+}
+
+speakNext();
+updateAudioButton(true);
+}
+
+function stopSpeaking(){
+speechSynthesis.cancel();
+updateAudioButton(false);
+}
+
+function updateAudioButton(isPlaying){
+const btns = document.querySelectorAll('.btn-audio');
+btns.forEach(btn => {
+if(isPlaying){
+btn.classList.add('playing');
+btn.innerHTML = '🔊 Sedang Memutar... (Klik untuk Stop)';
+btn.onclick = stopSpeaking;
+} else {
+btn.classList.remove('playing');
+btn.innerHTML = '▶️ PUTAR AUDIO';
+const audioId = btn.getAttribute('data-audio-id');
+if(audioId) btn.onclick = () => playAudio(parseInt(audioId));
+}
+});
+}
+
+function toggleDialogText(audioId){
+const dialogEl = document.getElementById('dialogText_'+audioId);
+if(dialogEl){
+dialogEl.classList.toggle('show');
+const btn = document.getElementById('toggleBtn_'+audioId);
+if(dialogEl.classList.contains('show')){
+btn.innerHTML = '🙈 SEMBUNYIKAN TEKS DIALOG';
+} else {
+btn.innerHTML = '📖 LIHAT TEKS DIALOG';
+}
+}
+}
+
+// ============ DATA 10 DIALOG ============
+const dialogData = {
+1: {
+title: "Dialog 1: أحمد إلى المكتبة",
+lines: [
+{speaker: 1, text: "السلام عليكم يا أستاذ."},
+{speaker: 2, text: "وعليكم السلام، كيف حالك يا أحمد؟"},
+{speaker: 1, text: "بخير والحمد لله، كيف حالك أنت؟"},
+{speaker: 2, text: "بخير، أين تذهب الآن؟"},
+{speaker: 1, text: "أذهب إلى المكتبة لاستعارة كتاب."}
+]
+},
+2: {
+title: "Dialog 2: فاطمة وسعيد",
+lines: [
+{speaker: 1, text: "أين الكتاب يا سعيد؟"},
+{speaker: 2, text: "الكتاب على المكتب."},
+{speaker: 1, text: "هل عندك قلم؟ أريد أن أكتب درسًا."},
+{speaker: 2, text: "نعم، تفضل هذا القلم."},
+{speaker: 1, text: "شكرًا جزيلًا."},
+{speaker: 2, text: "العفو."}
+]
+},
+3: {
+title: "Dialog 3: محمد وأمه",
+lines: [
+{speaker: 1, text: "يا محمد، هل شربت الحليب الصباح؟"},
+{speaker: 2, text: "نعم يا أمي، شربت كأسًا من الحليب مع الخبز."},
+{speaker: 1, text: "هل ذهبت إلى المدرسة؟"},
+{speaker: 2, text: "نعم، ذهبت مع أخي علي."}
+]
+},
+4: {
+title: "Dialog 4: المريض والطبيب",
+lines: [
+{speaker: 1, text: "يا طبيب، أشعر بصداع شديد وحمى."},
+{speaker: 2, text: "هل تأكل الطعام؟"},
+{speaker: 1, text: "لا، لا أشتهي الطعام."},
+{speaker: 2, text: "سأكتب لك الدواء، خذه بعد الطعام ثلاث مرات."}
+]
+},
+5: {
+title: "Dialog 5: شراء تذكرة القطار",
+lines: [
+{speaker: 1, text: "متى ينطلق القطار إلى جاكرتا؟"},
+{speaker: 2, text: "ينطلق الساعة الثامنة صباحًا."},
+{speaker: 1, text: "بكم التذكرة؟"},
+{speaker: 2, text: "بخمسين ألف روبية."}
+]
+},
+6: {
+title: "Dialog 6: تعريف خالد وعمر",
+lines: [
+{speaker: 1, text: "ما اسمك؟"},
+{speaker: 2, text: "اسمي عمر بن زيد."},
+{speaker: 1, text: "من أين أنت؟"},
+{speaker: 2, text: "أنا من مصر، وأنت؟"},
+{speaker: 1, text: "أنا من إندونيسيا، من جاكرتا."}
+]
+},
+7: {
+title: "Dialog 7: التلميذ يستأذن",
+lines: [
+{speaker: 1, text: "يا أستاذ، هل يجوز أن أخرج من الفصل؟"},
+{speaker: 2, text: "إلى أين تريد أن تخرج؟"},
+{speaker: 1, text: "أريد أن أذهب إلى دورة المياه."},
+{speaker: 2, text: "تفضل، ولا تتأخر."}
+]
+},
+8: {
+title: "Dialog 8: الأب والابن",
+lines: [
+{speaker: 1, text: "يا بني، هل صليت الفجر؟"},
+{speaker: 2, text: "نعم يا أبت، صليت في المسجد مع جارنا."},
+{speaker: 1, text: "أحسنت، المسجد قريب من بيتنا."},
+{speaker: 2, text: "نعم، نمشي إليه خمس دقائق."}
+]
+},
+9: {
+title: "Dialog 9: عطلة ليلى",
+lines: [
+{speaker: 1, text: "أين ستقضين العطلة يا ليلى؟"},
+{speaker: 2, text: "سأذهب إلى بالي مع عائلتي."},
+{speaker: 1, text: "متى سترجعين؟"},
+{speaker: 2, text: "بعد أسبوع، سنزور الشواطئ هناك."}
+]
+},
+10: {
+title: "Dialog 10: الطقس اليوم",
+lines: [
+{speaker: 1, text: "ما حال الطقس اليوم؟"},
+{speaker: 2, text: "الجو حار جدًا يا أستاذ، والشمس ساطعة."},
+{speaker: 1, text: "هل ستمطر غدًا؟"},
+{speaker: 2, text: "لا، سيكون الجو صحوًا."}
+]
+}
+};
+
+// Fungsi untuk membuat HTML dialog text
+function getDialogTextHTML(audioId){
+const dialog = dialogData[audioId];
+if(!dialog) return '';
+let html = '';
+dialog.lines.forEach(line => {
+const speakerClass = line.speaker === 1 ? 'speaker1' : 'speaker2';
+html += `<div class="dialog-line ${speakerClass}">${line.text}</div>`;
+});
+return html;
+}
+
+// ============ DATA 150 SOAL ============
+const soalData = [
+// ===== BAGIAN 1: فَهْمُ الْمَسْمُوعِ (1-50) =====
+{n:1,s:"فهم المسموع",q:"مَنْ يَسْأَلُ عَنِ الْحَالِ فِي بِدَايَةِ الْحِوَارِ؟",o:["أَحْمَدُ","الْأُسْتَاذُ","مُحَمَّدٌ","سَعِيدٌ"],a:1,hasAudio:true,audioId:1},
+{n:2,s:"فهم المسموع",q:"إِلَى أَيْنَ يَذْهَبُ أَحْمَدُ؟",o:["إِلَى الْمَسْجِدِ","إِلَى السُّوقِ","إِلَى الْمَكْتَبَةِ","إِلَى الْمُسْتَشْفَى"],a:2,hasAudio:true,audioId:1},
+{n:3,s:"فهم المسموع",q:"لِمَاذَا يَذْهَبُ أَحْمَدُ إِلَى الْمَكْتَبَةِ؟",o:["لِيَقْرَأَ مَجَلَّةً","لِيَسْتَعِيرَ كِتَابًا","لِيَشْتَرِيَ قَلَمًا","لِيُقَابِلَ صَدِيقًا"],a:1,hasAudio:true,audioId:1},
+{n:4,s:"فهم المسموع",q:"مَا مَعْنَى 'بِخَيْرٍ' فِي النَّصِّ؟",o:["سَرِيعٌ","جَيِّدٌ","مَرِيضٌ","حَزِينٌ"],a:1,hasAudio:true,audioId:1},
+{n:5,s:"فهم المسموع",q:"مَا مُرَادَفُ كَلِمَةِ 'يَذْهَبُ'؟",o:["يَرْجِعُ","يَجْلِسُ","يَمْشِي","يَنَامُ"],a:2,hasAudio:true,audioId:1},
+{n:6,s:"فهم المسموع",q:"أَيْنَ الْكِتَابُ؟",o:["عَلَى الْكُرْسِيِّ","عَلَى الْمَكْتَبِ","فِي الْحَقِيبَةِ","فِي الْفَصْلِ"],a:1,hasAudio:true,audioId:2},
+{n:7,s:"فهم المسموع",q:"مَاذَا تُرِيدُ فَاطِمَةُ أَنْ تَفْعَلَ؟",o:["أَنْ تَقْرَأَ","أَنْ تَكْتُبَ","أَنْ تَنَامَ","أَنْ تَأْكُلَ"],a:1,hasAudio:true,audioId:2},
+{n:8,s:"فهم المسموع",q:"مَا مَعْنَى 'تَفَضَّلْ'؟",o:["مِنْ فَضْلِكَ","شُكْرًا","عَفْوًا","مَعَ السَّلَامَةِ"],a:0,hasAudio:true,audioId:2},
+{n:9,s:"فهم المسموع",q:"مَا الَّذِي أَعْطَاهُ سَعِيدٌ لِفَاطِمَةَ؟",o:["كِتَابًا","مَكْتَبًا","قَلَمًا","حَقِيبَةً"],a:2,hasAudio:true,audioId:2},
+{n:10,s:"فهم المسموع",q:"كَيْفَ يَبْدُو خُلُقُ سَعِيدٍ؟",o:["كَسُولٌ","بَخِيلٌ","كَرِيمٌ","غَاضِبٌ"],a:2,hasAudio:true,audioId:2},
+{n:11,s:"فهم المسموع",q:"مَاذَا شَرِبَ مُحَمَّدٌ فِي الصَّبَاحِ؟",o:["شَايًا","قَهْوَةً","حَلِيبًا","عَصِيرًا"],a:2,hasAudio:true,audioId:3},
+{n:12,s:"فهم المسموع",q:"مَعَ مَاذَا شَرِبَ مُحَمَّدٌ الْحَلِيبَ؟",o:["مَعَ الْأَرُزِّ","مَعَ الْخُبْزِ","مَعَ اللَّحْمِ","مَعَ الْفَاكِهَةِ"],a:1,hasAudio:true,audioId:3},
+{n:13,s:"فهم المسموع",q:"مَعَ مَنْ ذَهَبَ مُحَمَّدٌ إِلَى الْمَدْرَسَةِ؟",o:["مَعَ أَبِيهِ","مَعَ أُمِّهِ","مَعَ أَخِيهِ","مَعَ صَدِيقِهِ"],a:2,hasAudio:true,audioId:3},
+{n:14,s:"فهم المسموع",q:"مَا اسْمُ أَخِي مُحَمَّدٍ؟",o:["سَعِيدٌ","أَحْمَدُ","عَلِيٌّ","حَسَنٌ"],a:2,hasAudio:true,audioId:3},
+{n:15,s:"فهم المسموع",q:"مَتَى شَرِبَ مُحَمَّدٌ الْحَلِيبَ؟",o:["مَسَاءً","ظُهْرًا","صَبَاحًا","لَيْلًا"],a:2,hasAudio:true,audioId:3},
+{n:16,s:"فهم المسموع",q:"مَاذَا يَشْعُرُ الْمَرِيضُ؟",o:["بِصُدَاعٍ وَحُمَّى","بِجُوعٍ","بِنُعَاسٍ","بِسَعَادَةٍ"],a:0,hasAudio:true,audioId:4},
+{n:17,s:"فهم المسموع",q:"هَلِ الْمَرِيضُ يَأْكُلُ؟",o:["نَعَمْ","لَا","أَحْيَانًا","كَثِيرًا"],a:1,hasAudio:true,audioId:4},
+{n:18,s:"فهم المسموع",q:"مَاذَا سَيَفْعَلُ الطَّبِيبُ؟",o:["سَيَكْتُبُ الدَّوَاءَ","سَيُعْطِي الطَّعَامَ","سَيُنِيمُ الْمَرِيضَ","سَيَذْهَبُ إِلَى الْبَيْتِ"],a:0,hasAudio:true,audioId:4},
+{n:19,s:"فهم المسموع",q:"مَتَى يَأْخُذُ الْمَرِيضُ الدَّوَاءَ؟",o:["قَبْلَ الطَّعَامِ","بَعْدَ الطَّعَامِ","قَبْلَ النَّوْمِ","بَعْدَ النَّوْمِ"],a:1,hasAudio:true,audioId:4},
+{n:20,s:"فهم المسموع",q:"كَمْ مَرَّةً يَأْخُذُ الدَّوَاءَ؟",o:["مَرَّةً","مَرَّتَيْنِ","ثَلَاثًا","أَرْبَعًا"],a:2,hasAudio:true,audioId:4},
+{n:21,s:"فهم المسموع",q:"إِلَى أَيْنَ سَيَذْهَبُ الرَّجُلُ؟",o:["إِلَى سُورَابَايَا","إِلَى جَاكَرْتَا","إِلَى بَانْدُونْغ","إِلَى مِيدَان"],a:1,hasAudio:true,audioId:5},
+{n:22,s:"فهم المسموع",q:"مَتَى يَنْطَلِقُ الْقِطَارُ؟",o:["السَّاعَةَ السَّابِعَةَ","السَّاعَةَ الثَّامِنَةَ","السَّاعَةَ التَّاسِعَةَ","السَّاعَةَ الْعَاشِرَةَ"],a:1,hasAudio:true,audioId:5},
+{n:23,s:"فهم المسموع",q:"كَمْ سِعْرُ التَّذْكِرَةِ؟",o:["ثَلَاثُونَ أَلْفًا","أَرْبَعُونَ أَلْفًا","خَمْسُونَ أَلْفًا","سِتُّونَ أَلْفًا"],a:2,hasAudio:true,audioId:5},
+{n:24,s:"فهم المسموع",q:"مَا مَعْنَى 'يَنْطَلِقُ'؟",o:["يُغَادِرُ","يَصِلُ","يَتَوَقَّفُ","يَعُودُ"],a:0,hasAudio:true,audioId:5},
+{n:25,s:"فهم المسموع",q:"أَيْنَ هَذَا الْحِوَارُ؟",o:["فِي الْمَطَارِ","فِي الْمَحَطَّةِ","فِي الْمِينَاءِ","فِي الْمَكْتَبِ"],a:1,hasAudio:true,audioId:5},
+{n:26,s:"فهم المسموع",q:"مَا اسْمُ صَدِيقِ خَالِدٍ؟",o:["أَحْمَدُ","عُمَرُ","سَعِيدٌ","عَلِيٌّ"],a:1,hasAudio:true,audioId:6},
+{n:27,s:"فهم المسموع",q:"مِنْ أَيْنَ عُمَرُ؟",o:["مِنْ إِنْدُونِيسِيَا","مِنْ مِصْرَ","مِنَ السُّعُودِيَّةِ","مِنَ الْيَمَنِ"],a:1,hasAudio:true,audioId:6},
+{n:28,s:"فهم المسموع",q:"مِنْ أَيْنَ خَالِدٌ؟",o:["مِنْ جَاكَرْتَا","مِنَ الْقَاهِرَةِ","مِنْ مَكَّةَ","مِنَ الْمَدِينَةِ"],a:0,hasAudio:true,audioId:6},
+{n:29,s:"فهم المسموع",q:"مَا مَعْنَى 'ابْنُ'؟",o:["بِنْتٌ","وَلَدٌ","أَبٌ","أُمٌّ"],a:1,hasAudio:true,audioId:6},
+{n:30,s:"فهم المسموع",q:"مَا مُرَادَفُ 'مِنْ أَيْنَ'؟",o:["مَنْ هُوَ","مَتَى","مِنْ أَيْنَ","كَمْ"],a:2,hasAudio:true,audioId:6},
+{n:31,s:"فهم المسموع",q:"مَنْ يَطْلُبُ الْإِذْنَ بِالْخُرُوجِ؟",o:["الْأُسْتَاذُ","التِّلْمِيذُ","الْمُدِيرُ","الْحَارِسُ"],a:1,hasAudio:true,audioId:7},
+{n:32,s:"فهم المسموع",q:"أَيْنَ يُرِيدُ التِّلْمِيذُ أَنْ يَذْهَبَ؟",o:["إِلَى الْمَكْتَبَةِ","إِلَى دَوْرَةِ الْمِيَاهِ","إِلَى الْمَقْصَفِ","إِلَى الْبَيْتِ"],a:1,hasAudio:true,audioId:7},
+{n:33,s:"فهم المسموع",q:"مَا نَصِيحَةُ الْأُسْتَاذِ؟",o:["أَنْ يَقْرَأَ","أَنْ لَا يَتَأَخَّرَ","أَنْ يَكْتُبَ","أَنْ يَنَامَ"],a:1,hasAudio:true,audioId:7},
+{n:34,s:"فهم المسموع",q:"مَا مَعْنَى 'يَجُوزُ'؟",o:["مُمْكِنٌ","غَيْرُ مُمْكِنٍ","وَاجِبٌ","مَمْنُوعٌ"],a:0,hasAudio:true,audioId:7},
+{n:35,s:"فهم المسموع",q:"مَا مُرَادَفُ 'يَتَأَخَّرْ'؟",o:["يُسْرِعُ","يَتَأَخَّرُ","يَجْتَهِدُ","يَتَكَاسَلُ"],a:1,hasAudio:true,audioId:7},
+{n:36,s:"فهم المسموع",q:"مَاذَا فَعَلَ الِابْنُ؟",o:["صَامَ","صَلَّى الْفَجْرَ","قَرَأَ الْقُرْآنَ","نَامَ"],a:1,hasAudio:true,audioId:8},
+{n:37,s:"فهم المسموع",q:"أَيْنَ صَلَّى الِابْنُ؟",o:["فِي الْبَيْتِ","فِي الْمَدْرَسَةِ","فِي الْمَسْجِدِ","فِي الْحَدِيقَةِ"],a:2,hasAudio:true,audioId:8},
+{n:38,s:"فهم المسموع",q:"مَعَ مَنْ صَلَّى الِابْنُ؟",o:["مَعَ أَبِيهِ","مَعَ أُمِّهِ","مَعَ جَارِهِ","مَعَ صَدِيقِهِ"],a:2,hasAudio:true,audioId:8},
+{n:39,s:"فهم المسموع",q:"كَمْ يَمْشُونَ إِلَى الْمَسْجِدِ؟",o:["عَشْرَ دَقَائِقَ","خَمْسَ دَقَائِقَ","رُبْعَ سَاعَةٍ","نِصْفَ سَاعَةٍ"],a:1,hasAudio:true,audioId:8},
+{n:40,s:"فهم المسموع",q:"مَا مَعْنَى 'أَحْسَنْتَ'؟",o:["أَنْتَ ذَكِيٌّ","أَحْسَنْتَ","أَنْتَ مُجْتَهِدٌ","أَنْتَ سَرِيعٌ"],a:1,hasAudio:true,audioId:8},
+{n:41,s:"فهم المسموع",q:"أَيْنَ سَتَقْضِي لَيْلَى الْعُطْلَةَ؟",o:["جَاكَرْتَا","بَالِي","يُوجْيَا","بَانْدُونْغ"],a:1,hasAudio:true,audioId:9},
+{n:42,s:"فهم المسموع",q:"مَعَ مَنْ سَتَذْهَبُ لَيْلَى؟",o:["مَعَ صَدِيقَاتِهَا","مَعَ عَائِلَتِهَا","مَعَ أُسْتَاذِهَا","وَحْدَهَا"],a:1,hasAudio:true,audioId:9},
+{n:43,s:"فهم المسموع",q:"مَتَى سَتَرْجِعُ لَيْلَى؟",o:["بَعْدَ يَوْمٍ","بَعْدَ أُسْبُوعٍ","بَعْدَ شَهْرٍ","بَعْدَ سَنَةٍ"],a:1,hasAudio:true,audioId:9},
+{n:44,s:"فهم المسموع",q:"مَاذَا سَتَفْعَلُ لَيْلَى فِي بَالِي؟",o:["تَزُورُ الْمَتَاحِفَ","تَزُورُ الشَّوَاطِئَ","تَزُورُ الْجِبَالَ","تَزُورُ الْقُرَى"],a:1,hasAudio:true,audioId:9},
+{n:45,s:"فهم المسموع",q:"مَا مَعْنَى 'الْعُطْلَةُ'؟",o:["الْإِجَازَةُ","الدِّرَاسَةُ","الْعَمَلُ","النَّوْمُ"],a:0,hasAudio:true,audioId:9},
+{n:46,s:"فهم المسموع",q:"كَيْفَ حَالُ الطَّقْسِ الْيَوْمَ؟",o:["بَارِدٌ","حَارٌّ","مُمْطِرٌ","غَائِمٌ"],a:1,hasAudio:true,audioId:10},
+{n:47,s:"فهم المسموع",q:"كَيْفَ الشَّمْسُ؟",o:["غَائِمَةٌ","سَاطِعَةٌ","خَافِيَةٌ","مُظْلِمَةٌ"],a:1,hasAudio:true,audioId:10},
+{n:48,s:"فهم المسموع",q:"هَلْ سَتَمْطُرُ غَدًا؟",o:["نَعَمْ","لَا","رُبَّمَا","لَا أَدْرِي"],a:1,hasAudio:true,audioId:10},
+{n:49,s:"فهم المسموع",q:"مَا مَعْنَى 'صَحْوًا'؟",o:["مُمْطِرٌ","صَحْوٌ","غَائِمٌ","عَاصِفٌ"],a:1,hasAudio:true,audioId:10},
+{n:50,s:"فهم المسموع",q:"مَنْ يَسْأَلُ عَنِ الطَّقْسِ؟",o:["التِّلْمِيذُ","الْأُسْتَاذُ","الْمُدِيرُ","الْحَارِسُ"],a:1,hasAudio:true,audioId:10},
+
+// ===== BAGIAN 2: فَهْمُ التَّرَاكِيْبِ (51-100) - DIPERBAIKI MENJADI 50 SOAL =====
+{n:51,s:"فهم التراكيب",q:"كَلِمَةُ 'يَدْرُسُ' هِيَ:",o:["اسْمٌ","فِعْلٌ مَاضٍ","فِعْلٌ مُضَارِعٌ","حَرْفٌ"],a:2},
+{n:52,s:"فهم التراكيب",q:"جَمْعُ كَلِمَةِ 'كِتَابٌ':",o:["كُتُبٌ","كَاتِبٌ","مَكْتَبٌ","كِتَابَاتٌ"],a:0},
+{n:53,s:"فهم التراكيب",q:"فِي 'الطَّالِبُ مُجْتَهِدٌ'، كَلِمَةُ 'مُجْتَهِدٌ' هِيَ:",o:["مُبْتَدَأٌ","خَبَرٌ","فِعْلٌ","مَفْعُولٌ"],a:1},
+{n:54,s:"فهم التراكيب",q:"فِي 'كَانَ الطَّقْسُ بَارِدًا'، 'بَارِدًا' مَنْصُوبَةٌ لِأَنَّهَا:",o:["اسْمُ كَانَ","خَبَرُ كَانَ","مَفْعُولٌ بِهِ","فَاعِلٌ"],a:1},
+{n:55,s:"فهم التراكيب",q:"فِي 'إِنَّ اللَّهَ غَفُورٌ'، 'غَفُورٌ' مَرْفُوعَةٌ لِأَنَّهَا:",o:["اسْمُ إِنَّ","خَبَرُ إِنَّ","فِعْلٌ","حَرْفٌ"],a:1},
+{n:56,s:"فهم التراكيب",q:"فِي 'شَرِبَ الطِّفْلُ الْحَلِيبَ'، الْفَاعِلُ هُوَ:",o:["شَرِبَ","الطِّفْلُ","الْحَلِيبَ","الطِّفْلُ الْحَلِيبَ"],a:1},
+{n:57,s:"فهم التراكيب",q:"فِي 'رَأَيْتُ مُحَمَّدًا'، 'مُحَمَّدًا' هُوَ:",o:["فَاعِلٌ","مَفْعُولٌ بِهِ","مُبْتَدَأٌ","خَبَرٌ"],a:1},
+{n:58,s:"فهم التراكيب",q:"'هَذَا كِتَابٌ'، 'هَذَا' لِلْمُفْرَدِ:",o:["الْمُؤَنَّثِ","الْمُذَكَّرِ","الْجَمْعِ","الْمُثَنَّى"],a:1},
+{n:59,s:"فهم التراكيب",q:"'هَاتَانِ طَالِبَتَانِ'، 'هَاتَانِ' لِلْمُثَنَّى:",o:["الْمُذَكَّرِ","الْمُؤَنَّثِ","الْجَمْعِ","الْمُفْرَدِ"],a:1},
+{n:60,s:"فهم التراكيب",q:"'أَنْتُمْ مَاهِرُونَ'، 'أَنْتُمْ' ضَمِيرٌ لِلْغَائِبِ:",o:["الْمُفْرَدِ","الْمُثَنَّى","الْجَمْعِ الْمُذَكَّرِ","الْجَمْعِ الْمُؤَنَّثِ"],a:2},
+{n:61,s:"فهم التراكيب",q:"فِي 'ذَهَبْتُ إِلَى الْمَدْرَسَةِ'، 'الْمَدْرَسَةِ' مَجْرُورَةٌ بِحَرْفِ الْجَرِّ:",o:["مِنْ","إِلَى","فِي","عَلَى"],a:2},
+{n:62,s:"فهم التراكيب",q:"'وَقَفَ الطَّالِبُ أَمَامَ الْفَصْلِ'، 'أَمَامَ' ظَرْفُ:",o:["زَمَانٍ","مَكَانٍ","حَالٍ","سَبَبٍ"],a:1},
+{n:63,s:"فهم التراكيب",q:"'جِئْتُ صَبَاحًا'، 'صَبَاحًا' ظَرْفُ:",o:["زَمَانٍ","مَكَانٍ","حَالٍ","سَبَبٍ"],a:0},
+{n:64,s:"فهم التراكيب",q:"'مَنْ هُوَ؟'، 'مَنْ' لِلِاسْتِفْهَامِ عَنِ:",o:["الْعَاقِلِ","غَيْرِ الْعَاقِلِ","الزَّمَانِ","الْمَكَانِ"],a:0},
+{n:65,s:"فهم التراكيب",q:"'مَتَى سَتَذْهَبُ؟'، 'مَتَى' لِلِاسْتِفْهَامِ عَنِ:",o:["الْعَاقِلِ","غَيْرِ الْعَاقِلِ","الزَّمَانِ","الْمَكَانِ"],a:2},
+{n:66,s:"فهم التراكيب",q:"'كَيْفَ حَالُكَ؟'، 'كَيْفَ' لِلِاسْتِفْهَامِ عَنِ:",o:["الْحَالِ","السَّبَبِ","الْعَدَدِ","الْمَكَانِ"],a:0},
+{n:67,s:"فهم التراكيب",q:"'أَيْنَ الْكِتَابُ؟'، 'أَيْنَ' لِلِاسْتِفْهَامِ عَنِ:",o:["الزَّمَانِ","الْمَكَانِ","الْعَاقِلِ","الْحَالِ"],a:1},
+{n:68,s:"فهم التراكيب",q:"'كَمْ كِتَابًا عِنْدَكَ؟'، 'كَمْ' لِلِاسْتِفْهَامِ عَنِ:",o:["الزَّمَانِ","الْمَكَانِ","الْعَدَدِ","الْحَالِ"],a:2},
+{n:69,s:"فهم التراكيب",q:"'لِمَاذَا تَأَخَّرْتَ؟'، 'لِمَاذَا' لِلِاسْتِفْهَامِ عَنِ:",o:["السَّبَبِ","الْمَكَانِ","الزَّمَانِ","الْحَالِ"],a:0},
+{n:70,s:"فهم التراكيب",q:"'هَلْ ذَهَبْتَ؟'، 'هَلْ' لِلِاسْتِفْهَامِ عَنِ:",o:["التَّصْدِيقِ","التَّكْذِيبِ","السَّبَبِ","الْمَكَانِ"],a:0},
+{n:71,s:"فهم التراكيب",q:"'لَيْسَ الطَّالِبُ كَسُولًا'، 'لَيْسَ' مِنْ أَخَوَاتِ:",o:["كَانَ","إِنَّ","كَانَ وَإِنَّ","لَا"],a:0},
+{n:72,s:"فهم التراكيب",q:"'لَعَلَّ الِامْتِحَانَ سَهْلٌ'، 'لَعَلَّ' لِلتَّرَجِّي وَهِيَ مِنْ أَخَوَاتِ:",o:["كَانَ","إِنَّ","ظَنَّ","كَادَ"],a:1},
+{n:73,s:"فهم التراكيب",q:"'أَصْبَحَ الْجَوُّ صَحْوًا'، 'أَصْبَحَ' مِنْ أَخَوَاتِ:",o:["كَانَ","إِنَّ","ظَنَّ","كَادَ"],a:0},
+{n:74,s:"فهم التراكيب",q:"'كَادَ الطَّالِبُ أَنْ يَسْقُطَ'، 'كَادَ' لِلتَّقْرِيبِ وَهِيَ مِنْ أَخَوَاتِ:",o:["كَانَ","إِنَّ","ظَنَّ","لَيْسَ"],a:2},
+{n:75,s:"فهم التراكيب",q:"'لَكِنَّ مُحَمَّدًا مَرِيضٌ'، 'لَكِنَّ' مِنْ أَخَوَاتِ:",o:["كَانَ","إِنَّ","ظَنَّ","كَادَ"],a:1},
+{n:76,s:"فهم التراكيب",q:"فِي 'يَدْرُسُ الطُّلَّابُ فِي الْفَصْلِ'، الْفَاعِلُ:",o:["يَدْرُسُ","الطُّلَّابُ","الْفَصْلِ","فِي"],a:1},
+{n:77,s:"فهم التراكيب",q:"فِي 'كَتَبَ الطَّالِبُ الدَّرْسَ'، الْمَفْعُولُ بِهِ:",o:["كَتَبَ","الطَّالِبُ","الدَّرْسَ","الدَّرْسُ"],a:2},
+{n:78,s:"فهم التراكيب",q:"فِي 'سَمِعْتُ خَبَرًا سَعِيدًا'، 'سَعِيدًا' صِفَةٌ لِـ:",o:["خَبَرًا","سَمِعْتُ","الطَّالِبُ","الْفَصْلِ"],a:0},
+{n:79,s:"فهم التراكيب",q:"'الْمُدَرِّسَةُ مَاهِرَةٌ'، مُفْرَدٌ مُؤَنَّثٌ لِأَنَّ فِي آخِرِهِ:",o:["تَاءٌ مَرْبُوطَةٌ","أَلِفٌ","يَاءٌ","نُونٌ"],a:0},
+{n:80,s:"فهم التراكيب",q:"'الْمُعَلِّمُونَ دَاخِلُ الْفَصْلِ'، جَمْعُ مُذَكَّرٍ سَالِمٌ لِأَنَّ فِي آخِرِهِ:",o:["تَاءٌ مَرْبُوطَةٌ","أَلِفٌ","وَاوٌ وَنُونٌ","يَاءٌ وَنُونٌ"],a:2},
+{n:81,s:"فهم التراكيب",q:"'رَأَيْتُ الْمُعَلِّمَاتِ'، جَمْعُ مُؤَنَّثٍ سَالِمٌ لِأَنَّ فِي آخِرِهِ:",o:["تَاءٌ مَرْبُوطَةٌ","أَلِفٌ وَتَاءٌ","وَاوٌ وَنُونٌ","يَاءٌ وَنُونٌ"],a:1},
+{n:82,s:"فهم التراكيب",q:"فِي 'هَذَا طَالِبٌ مُؤَدَّبٌ'، 'مُؤَدَّبٌ' هِيَ:",o:["مُبْتَدَأٌ","خَبَرٌ","صِفَةٌ","مَوْصُوفٌ"],a:2},
+{n:83,s:"فهم التراكيب",q:"فِي 'اشْتَرَيْتُ ثَوْبًا جَدِيدًا'، 'جَدِيدًا' صِفَةٌ وَهِيَ:",o:["مَرْفُوعَةٌ","مَنْصُوبَةٌ","مَجْرُورَةٌ","مَبْنِيَّةٌ"],a:1},
+{n:84,s:"فهم التراكيب",q:"فِي 'مَرَرْتُ بِطَالِبٍ مُجْتَهِدٍ'، 'مُجْتَهِدٍ' صِفَةٌ وَهِيَ:",o:["مَرْفُوعَةٌ","مَنْصُوبَةٌ","مَجْرُورَةٌ","مَبْنِيَّةٌ"],a:2},
+{n:85,s:"فهم التراكيب",q:"'لَنْ يَفْشَلَ الْمُجْتَهِدُ'، 'لَنْ' حَرْفٌ لِـ:",o:["الْمُسْتَقْبَلِ","النَّفْيِ","الطَّلَبِ","الشَّرْطِ"],a:1},
+{n:86,s:"فهم التراكيب",q:"'لَمْ يَذْهَبْ الْكَسَلَانُ'، 'لَمْ' حَرْفٌ لِـ:",o:["الْمُسْتَقْبَلِ","النَّفْيِ","الطَّلَبِ","الشَّرْطِ"],a:1},
+{n:87,s:"فهم التراكيب",q:"'سَوْفَ أَدْرُسُ جَادًّا'، 'سَوْفَ' حَرْفٌ لِـ:",o:["الْمُسْتَقْبَلِ الْبَعِيدِ","الْمُسْتَقْبَلِ الْقَرِيبِ","الْمَاضِي","الْحَالِ"],a:0},
+{n:88,s:"فهم التراكيب",q:"'سَيَنْجَحُ الْمُجْتَهِدُ'، 'سَـ' حَرْفٌ لِـ:",o:["الْمُسْتَقْبَلِ الْبَعِيدِ","الْمُسْتَقْبَلِ الْقَرِيبِ","الْمَاضِي","الْحَالِ"],a:1},
+{n:89,s:"فهم التراكيب",q:"'لَا تَكْسَلْ أَيُّهَا الطَّالِبُ'، 'لَا' حَرْفُ:",o:["نَهْيٍ","نَفْيٍ","اسْتِفْهَامٍ","جَزْمٍ"],a:0},
+{n:90,s:"فهم التراكيب",q:"الْجَوَابُ الصَّحِيحُ لِـ 'هَلْ أَنْتَ طَالِبٌ؟':",o:["نَعَمْ، أَنَا طَالِبٌ","نَعَمْ، هُوَ طَالِبٌ","نَعَمْ، هِيَ طَالِبَةٌ","نَعَمْ، نَحْنُ طُلَّابٌ"],a:0},
+// 10 SOAL TAMBAHAN UNTUK BAGIAN GRAMMAR (91-100)
+{n:91,s:"فهم التراكيب",q:"'ذَهَبَ مُحَمَّدٌ'، 'ذَهَبَ' فِعْلٌ:",o:["مُضَارِعٌ","مَاضٍ","أَمْرٌ","مَصْدَرٌ"],a:1},
+{n:92,s:"فهم التراكيب",q:"فِعْلُ الْأَمْرِ مِنْ 'يَكْتُبُ':",o:["كَتَبَ","اُكْتُبْ","مَكْتُوبٌ","كَاتِبٌ"],a:1},
+{n:93,s:"فهم التراكيب",q:"'الْبَيْتُ كَبِيرٌ'، 'الْبَيْتُ' هُوَ:",o:["خَبَرٌ","فِعْلٌ","مُبْتَدَأٌ","مَفْعُولٌ"],a:2},
+{n:94,s:"فهم التراكيب",q:"'فِي الْفَصْلِ'، 'الْفَصْلِ' مَجْرُورٌ بِالْ:",o:["فَتْحَةٍ","ضَمَّةٍ","كَسْرَةٍ","سُكُونٍ"],a:2},
+{n:95,s:"فهم التراكيب",q:"'الْمُسْلِمُونَ' جَمْعُ:",o:["مُسْلِمٌ","مُسْلِمَةٌ","مُسْلِمَانِ","مُسْلِمَاتٌ"],a:0},
+{n:96,s:"فهم التراكيب",q:"'هَؤُلَاءِ' لِجَمْعِ:",o:["الْمُذَكَّرِ","الْمُؤَنَّثِ","الْمُذَكَّرِ وَالْمُؤَنَّثِ","الْمُثَنَّى"],a:2},
+{n:97,s:"فهم التراكيب",q:"'ذَاكَ' كَلِمَةُ إِشَارَةٍ لِلْ:",o:["الْقَرِيبِ","الْبَعِيدِ","الْمُثَنَّى","الْجَمْعِ"],a:1},
+{n:98,s:"فهم التراكيب",q:"'ذَهَبْتُ'، 'تُ' فِي آخِرِ الْكَلِمَةِ ضَمِيرُ:",o:["الْفَاعِلِ","الْمَفْعُولِ","الْمُبْتَدَأِ","الْخَبَرِ"],a:0},
+{n:99,s:"فهم التراكيب",q:"'الْمَدْرَسَةُ جَمِيلَةٌ'، 'جَمِيلَةٌ' هِيَ:",o:["مُبْتَدَأٌ","خَبَرٌ","فِعْلٌ","حَالٌ"],a:1},
+{n:100,s:"فهم التراكيب",q:"'يَجْلِسُ الطَّالِبُ عَلَى الْكُرْسِيِّ'، 'عَلَى' حَرْفُ:",o:["جَرٍّ","عَطْفٍ","نَصْبٍ","رَفْعٍ"],a:0},
+
+// ===== BAGIAN 3: فَهْمُ الْمَقْرُوءِ (101-150) =====
+{n:101,s:"فهم المقروء",q:"اقْرَأِ النَّصَّ: مَا هُوَ أَسَاسُ تَقَدُّمِ الْأُمَمِ؟",reading:"التَّعْلِيمُ أَسَاسُ تَقَدُّمِ الْأُمَمِ، وَبِهِ تَرْتَقِي الشُّعُوبُ. تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا، فَتَبْنِي الْمَدَارِسَ وَالْجَامِعَاتِ فِي كُلِّ الْمَنَاطِقِ.",o:["الِاقْتِصَادُ","التَّعْلِيمُ","الْجَيْشُ","السِّيَاسَةُ"],a:1},
+{n:102,s:"فهم المقروء",q:"مَاذَا تَبْنِي إِنْدُونِيسِيَا؟",reading:"تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا، فَتَبْنِي الْمَدَارِسَ وَالْجَامِعَاتِ فِي كُلِّ الْمَنَاطِقِ.",o:["الْمَصَانِعُ","الْمَدَارِسُ وَالْجَامِعَاتُ","الْمُسْتَشْفَيَاتُ","الطُّرُقُ"],a:1},
+{n:103,s:"فهم المقروء",q:"أَيْنَ تَبْنِي إِنْدُونِيسِيَا الْمَدَارِسَ؟",reading:"فَتَبْنِي الْمَدَارِسَ وَالْجَامِعَاتِ فِي كُلِّ الْمَنَاطِقِ.",o:["فِي الْمُدُنِ فَقَطْ","فِي الْقُرَى فَقَطْ","فِي كُلِّ الْمَنَاطِقِ","فِي الْخَارِجِ"],a:2},
+{n:104,s:"فهم المقروء",q:"مَاذَا يَتَعَلَّمُ الطُّلَّابُ؟",reading:"يَتَعَلَّمُ الطُّلَّابُ فِي الْمَدَارِسِ الْعُلُومَ وَالْمَعَارِفَ.",o:["الْأَلْعَابُ","الْعُلُومُ وَالْمَعَارِفُ","الطَّبْخُ","السَّفَرُ"],a:1},
+{n:105,s:"فهم المقروء",q:"لِمَاذَا يَتَعَلَّمُ الطُّلَّابُ؟",reading:"وَيَتَخَرَّجُونَ لِيَخْدِمُوا الْوَطَنَ.",o:["لِيُسَافِرُوا","لِيَخْدِمُوا الْوَطَنَ","لِيُغَنُّوا","لِيَلْعَبُوا"],a:1},
+{n:106,s:"فهم المقروء",q:"مُرَادَفُ 'تَقَدُّمِ':",reading:"التَّعْلِيمُ أَسَاسُ تَقَدُّمِ الْأُمَمِ",o:["تَأَخُّرٌ","تَقَدُّمٌ","سُقُوطٌ","كَسَلٌ"],a:1},
+{n:107,s:"فهم المقروء",q:"مُرَادَفُ 'يَهْتَمُّ':",reading:"تَهْتَمُّ إِنْدُونِيسِيَا بِالتَّعْلِيمِ جِدًّا",o:["يُهْمِلُ","يَهْتَمُّ","يَنَامُ","يَلْعَبُ"],a:1},
+{n:108,s:"فهم المقروء",q:"مُضَادُّ 'تَرْتَقِي':",reading:"وَبِهِ تَرْتَقِي الشُّعُوبُ",o:["تَرْتَفِعُ","تَنْزِلُ","تَقِفُ","تَجْلِسُ"],a:1},
+{n:109,s:"فهم المقروء",q:"جَمْعُ 'الطَّالِبُ':",reading:"يَتَعَلَّمُ الطُّلَّابُ",o:["طُلَّابٌ","طَالِبُونَ","طَالِبَانِ","كُلُّ الْإِجَابَاتِ"],a:3},
+{n:110,s:"فهم المقروء",q:"مَنْ يَخْدُمُ الْوَطَنَ بَعْدَ التَّخَرُّجِ؟",reading:"وَيَتَخَرَّجُونَ لِيَخْدِمُوا الْوَطَنَ",o:["الْمُعَلِّمُونَ","الْأَطِبَّاءُ","الطُّلَّابُ","كُلُّ الْمِهَنِيِّينَ"],a:3},
+{n:111,s:"فهم المقروء",q:"مَا مَثَلُ الصِّحَّةِ فِي النَّصِّ؟",reading:"الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الْأَصِحَّاءِ لَا يَرَاهُ إِلَّا الْمَرْضَى",o:["مَالٌ","تَاجٌ","كِتَابٌ","بَيْتٌ"],a:1},
+{n:112,s:"فهم المقروء",q:"مَنْ يَرَى التَّاجَ؟",reading:"لَا يَرَاهُ إِلَّا الْمَرْضَى",o:["الْأَصِحَّاءُ","الْمَرْضَى","الْأَغْنِيَاءُ","الْفُقَرَاءُ"],a:1},
+{n:113,s:"فهم المقروء",q:"مَاذَا يَجِبُ أَنْ نَأْكُلَ؟",reading:"يَجِبُ أَنْ نَأْكُلَ الطَّعَامَ الصِّحِّيَّ",o:["الطَّعَامَ الصِّحِّيَّ","الطَّعَامَ السَّرِيعَ","الطَّعَامَ الْحَارَّ","الطَّعَامَ الْبَارِدَ"],a:0},
+{n:114,s:"فهم المقروء",q:"مَاذَا يَجِبُ أَنْ نَشْرَبَ؟",reading:"وَنَشْرَبَ الْمَاءَ النَّظِيفَ",o:["الْعَصِيرَ","الْمَاءَ النَّظِيفَ","الْحَلِيبَ","الشَّايَ"],a:1},
+{n:115,s:"فهم المقروء",q:"كَمْ سَاعَةً يَجِبُ أَنْ نَنَامَ؟",reading:"يَجِبُ أَنْ نَنَامَ ثَمَانِيَ سَاعَاتٍ لَيْلًا",o:["سِتًّا","سَبْعًا","ثَمَانِيًا","تِسْعًا"],a:2},
+{n:116,s:"فهم المقروء",q:"مَتَى نُمَارِسُ الرِّيَاضَةَ؟",reading:"وَنُمَارِسَ الرِّيَاضَةَ كُلَّ يَوْمٍ",o:["كُلَّ شَهْرٍ","كُلَّ أُسْبُوعٍ","كُلَّ يَوْمٍ","كُلَّ سَنَةٍ"],a:2},
+{n:117,s:"فهم المقروء",q:"مُرَادَفُ 'الْمُحَافَظَةِ':",reading:"لِلْمُحَافَظَةِ عَلَى الصِّحَّةِ",o:["الْإِهْمَالِ","الْحِفْظِ وَالرِّعَايَةِ","التَّرْكِ","النِّسْيَانِ"],a:1},
+{n:118,s:"فهم المقروء",q:"مُضَادُّ 'الصِّحِّيِّ':",reading:"الطَّعَامَ الصِّحِّيَّ",o:["الْجَيِّدِ","الْمَرَضِيِّ","النَّظِيفِ","اللَّذِيذِ"],a:1},
+{n:119,s:"فهم المقروء",q:"مَنِ الْمَرِيضُ؟",reading:"لَا يَرَاهُ إِلَّا الْمَرْضَى",o:["مَنْ يَرَى التَّاجَ","مَنْ لَا يَرَى التَّاجَ","مَنْ يَمْلِكُ الْمَالَ","مَنْ يَمْلِكُ الْبَيْتَ"],a:1},
+{n:120,s:"فهم المقروء",q:"مَا الْفِكْرَةُ الرَّئِيسِيَّةُ لِلنَّصِّ؟",reading:"الصِّحَّةُ تَاجٌ عَلَى رُؤُوسِ الْأَصِحَّاءِ...",o:["أَهَمِّيَّةُ الْمَالِ","أَهَمِّيَّةُ الصِّحَّةِ","أَهَمِّيَّةُ النَّوْمِ","أَهَمِّيَّةُ الطَّعَامِ"],a:1},
+{n:121,s:"فهم المقروء",q:"مَنِ النَّبِيُّ مُحَمَّدٌ؟",reading:"بَعَثَ اللَّهُ النَّبِيَّ مُحَمَّدًا صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ رَحْمَةً لِلْعَالَمِينَ",o:["نَبِيٌّ إِلَى إِنْدُونِيسِيَا","رَحْمَةٌ لِلْعَالَمِينَ","مَلِكُ مَكَّةَ","تَاجِرُ الْمَدِينَةِ"],a:1},
+{n:122,s:"فهم المقروء",q:"أَيْنَ وُلِدَ النَّبِيُّ؟",reading:"وُلِدَ فِي مَكَّةَ عَامَ الْفِيلِ",o:["فِي الْمَدِينَةِ","فِي مَكَّةَ","فِي الطَّائِفِ","فِي حِرَاءٍ"],a:1},
+{n:123,s:"فهم المقروء",q:"مَتَى وُلِدَ النَّبِيُّ؟",reading:"وُلِدَ فِي مَكَّةَ عَامَ الْفِيلِ",o:["عَامَ الْفِيلِ","عَامَ الْحُزْنِ","عَامَ الْوُفُودِ","عَامَ الْفَتْحِ"],a:0},
+{n:124,s:"فهم المقروء",q:"أَيْنَ نَزَلَ الْوَحْيُ؟",reading:"وَنَزَلَ عَلَيْهِ الْوَحْيُ فِي غَارِ حِرَاءٍ",o:["فِي مَكَّةَ","فِي الْمَدِينَةِ","فِي غَارِ حِرَاءٍ","فِي الْمَسْجِدِ"],a:2},
+{n:125,s:"فهم المقروء",q:"مَعَ مَنْ هَاجَرَ النَّبِيُّ؟",reading:"هَاجَرَ إِلَى الْمَدِينَةِ مَعَ صَاحِبِهِ أَبِي بَكْرٍ الصِّدِّيقِ",o:["عُمَرَ","عُثْمَانَ","عَلِيًّا","أَبَا بَكْرٍ"],a:3},
+{n:126,s:"فهم المقروء",q:"مَاذَا أَسَّسَ النَّبِيُّ فِي الْمَدِينَةِ؟",reading:"أَسَّسَ الْمَسْجِدَ النَّبَوِيَّ",o:["السُّوقَ","الْمَسْجِدَ النَّبَوِيَّ","الْقَصْرَ","الْمَدْرَسَةَ"],a:1},
+{n:127,s:"فهم المقروء",q:"مَنِ الْمُهَاجِرُونَ؟",reading:"آخَى بَيْنَ الْمُهَاجِرِينَ وَالْأَنْصَارِ",o:["أَهْلُ الْمَدِينَةِ","أَهْلُ مَكَّةَ","أَهْلُ الطَّائِفِ","أَهْلُ خَيْبَرَ"],a:1},
+{n:128,s:"فهم المقروء",q:"مَنِ الْأَنْصَارُ؟",reading:"آخَى بَيْنَ الْمُهَاجِرِينَ وَالْأَنْصَارِ",o:["أَهْلُ مَكَّةَ","أَهْلُ الْمَدِينَةِ","أَهْلُ الطَّائِفِ","أَهْلُ خَيْبَرَ"],a:1},
+{n:129,s:"فهم المقروء",q:"مُرَادَفُ 'بَعَثَ':",reading:"بَعَثَ اللَّهُ النَّبِيَّ",o:["أَرْسَلَ","أَخَذَ","تَرَكَ","نَسِيَ"],a:0},
+{n:130,s:"فهم المقروء",q:"مُرَادَفُ 'هَاجَرَ':",reading:"هَاجَرَ إِلَى الْمَدِينَةِ",o:["بَقِيَ","انْتَقَلَ","حَارَبَ","سَالَمَ"],a:1},
+{n:131,s:"فهم المقروء",q:"مَاذَا تَجْعَلُ الْبِيئَةُ النَّظِيفَةُ؟",reading:"الْبِيئَةُ النَّظِيفَةُ تَجْعَلُ الْحَيَاةَ جَمِيلَةً",o:["الْحَيَاةَ قَبِيحَةً","الْحَيَاةَ جَمِيلَةً","الْحَيَاةَ صَعْبَةً","الْحَيَاةَ قَصِيرَةً"],a:1},
+{n:132,s:"فهم المقروء",q:"أَيْنَ يَجِبُ أَنْ نُحَافِظَ عَلَى النَّظَافَةِ؟",reading:"يَجِبُ عَلَيْنَا أَنْ نُحَافِظَ عَلَى النَّظَافَةِ فِي الْبُيُوتِ وَالْمَدَارِسِ وَالشَّوَارِعِ",o:["فِي الْبَيْتِ فَقَطْ","فِي الْمَدْرَسَةِ فَقَطْ","فِي كُلِّ مَكَانٍ","فِي الشَّارِعِ فَقَطْ"],a:2},
+{n:133,s:"فهم المقروء",q:"أَيْنَ لَا نُلْقِي النُّفَايَاتِ؟",reading:"لَا نُلْقِي النُّفَايَاتِ فِي الْأَنْهَارِ وَلَا فِي الطُّرُقَاتِ",o:["فِي الْأَنْهَارِ وَالطُّرُقِ","فِي الصَّنَادِيقِ","فِي الْحَدَائِقِ","فِي الْبُيُوتِ"],a:0},
+{n:134,s:"فهم المقروء",q:"لِمَاذَا نَزْرَعُ الْأَشْجَارَ؟",reading:"نَزْرَعُ الْأَشْجَارَ لِنَحْصُلَ عَلَى هَوَاءٍ نَقِيٍّ",o:["لِلظِّلِّ","لِلْهَوَاءِ النَّقِيِّ","لِلثِّمَارِ","لِلْجَمَالِ"],a:1},
+{n:135,s:"فهم المقروء",q:"مَاذَا نَحْفَظُ مِنَ التَّلَوُّثِ؟",reading:"وَنَحْفَظُ عَلَى الْمِيَاهِ مِنَ التَّلَوُّثِ",o:["الْهَوَاءَ","الْمَاءَ","التُّرْبَةَ","النَّارَ"],a:1},
+{n:136,s:"فهم المقروء",q:"مُرَادَفُ 'النُّفَايَاتِ':",reading:"لَا نُلْقِي النُّفَايَاتِ",o:["الطَّعَامُ","الْقُمَامَةُ","الْمَاءُ","الْهَوَاءُ"],a:1},
+{n:137,s:"فهم المقروء",q:"مُضَادُّ 'نَظِيفَةُ':",reading:"الْبِيئَةُ النَّظِيفَةُ",o:["جَمِيلَةٌ","قَذِرَةٌ","كَبِيرَةٌ","صَغِيرَةٌ"],a:1},
+{n:138,s:"فهم المقروء",q:"جَمْعُ 'الشَّارِعِ':",reading:"وَالشَّوَارِعِ",o:["شَوَارِعُ","شَارِعُونَ","شَارِعَانِ","شَارِيعُ"],a:0},
+{n:139,s:"فهم المقروء",q:"جَمْعُ 'نُفَايَاتِ':",reading:"النُّفَايَاتِ",o:["نُفَايَةٌ","نُفَايَاتٌ","نَفَى","نَافِيَةٌ"],a:1},
+{n:140,s:"فهم المقروء",q:"مَا الْفِكْرَةُ الرَّئِيسِيَّةُ؟",reading:"الْبِيئَةُ النَّظِيفَةُ تَجْعَلُ الْحَيَاةَ جَمِيلَةً...",o:["أَهَمِّيَّةُ الطَّعَامِ","أَهَمِّيَّةُ الْبِيئَةِ النَّظِيفَةِ","أَهَمِّيَّةُ الْمَاءِ","أَهَمِّيَّةُ الْأَشْجَارِ"],a:1},
+{n:141,s:"فهم المقروء",q:"مَاذَا أَصْبَحَ الْهَاتِفُ الذَّكِيُّ؟",reading:"الْهَاتِفُ الذَّكِيُّ أَصْبَحَ ضَرُورِيًّا فِي حَيَاتِنَا",o:["ضَارًّا","ضَرُورِيًّا","رَخِيصًا","قَدِيمًا"],a:1},
+{n:142,s:"فهم المقروء",q:"لِمَاذَا نَسْتَخْدِمُ الْهَاتِفَ؟",reading:"نَسْتَخْدِمُهُ لِلِاتِّصَالِ بِالْآخَرِينَ",o:["لِلِاتِّصَالِ","لِلْقِرَاءَةِ","لِلْكِتَابَةِ","لِلنَّوْمِ"],a:0},
+{n:143,s:"فهم المقروء",q:"مَاذَا نَقْرَأُ بِالْهَاتِفِ؟",reading:"وَقِرَاءَةِ الْأَخْبَارِ",o:["الْكُتُبَ","الْأَخْبَارَ","الدُّرُوسَ","الرَّسَائِلَ فَقَطْ"],a:1},
+{n:144,s:"فهم المقروء",q:"مَتَى يَكُونُ الْهَاتِفُ ضَارًّا؟",reading:"لَكِنَّهُ قَدْ يَكُونُ ضَارًّا إِذَا أَسْرَفْنَا فِي اسْتِخْدَامِهِ",o:["إِذَا اسْتَخْدَمْنَاهُ","إِذَا أَسْرَفْنَا","إِذَا تَرَكْنَاهُ","إِذَا اشْتَرَيْنَاهُ"],a:1},
+{n:145,s:"فهم المقروء",q:"مَاذَا يَجِبُ أَنْ نَفْعَلَ بِالْهَاتِفِ؟",reading:"يَجِبُ أَنْ نَسْتَخْدِمَهُ فِيمَا يَنْفَعُ",o:["نَسْتَخْدِمُهُ فِيمَا يَنْفَعُ","نَتْرُكُ الدِّرَاسَةَ","نَلْعَبُ بِهِ","نَنَامُ عَلَيْهِ"],a:0},
+{n:146,s:"فهم المقروء",q:"مُرَادَفُ 'ذَكِيُّ':",reading:"الْهَاتِفُ الذَّكِيُّ",o:["غَبِيٌّ","ذَكِيٌّ","كَبِيرٌ","صَغِيرٌ"],a:1},
+{n:147,s:"فهم المقروء",q:"مُضَادُّ 'ضَرُورِيًّا':",reading:"ضَرُورِيًّا فِي حَيَاتِنَا",o:["مُهِمٌّ","غَيْرُ مُهِمٍّ","ضَرُورِيٌّ","نَافِعٌ"],a:1},
+{n:148,s:"فهم المقروء",q:"مُضَادُّ 'ضَارًّا':",reading:"قَدْ يَكُونُ ضَارًّا",o:["مُؤْذٍ","نَافِعٌ","سَيِّئٌ","قَبِيحٌ"],a:1},
+{n:149,s:"فهم المقروء",q:"جَمْعُ 'هَاتِفٌ':",reading:"الْهَاتِفُ الذَّكِيُّ",o:["هَوَاتِفُ","هَاتِفُونَ","هَاتِفَانِ","هَاتِفَيْنِ"],a:0},
+{n:150,s:"فهم المقروء",q:"مَا الْفِكْرَةُ الرَّئِيسِيَّةُ؟",reading:"الْهَاتِفُ الذَّكِيُّ أَصْبَحَ ضَرُورِيًّا...",o:["خَطَرُ الْهَاتِفِ","فَوَائِدُ الْهَاتِفِ فَقَطْ","اسْتِخْدَامُ الْهَاتِفِ بِحِكْمَةٍ","شِرَاءُ الْهَاتِفِ"],a:2}
+];
+
+// ============ STATE ============
+let currentQ = 0;
+let answers = new Array(150).fill(null);
+let timerInterval = null;
+let timeLeft = 115 * 60;
+let userData = {};
+
+// ============ FUNGSI UTAMA ============
+function mulaiTest(){
+const nama = document.getElementById('nama').value.trim();
+const nim = document.getElementById('nim').value.trim();
+if(!nama || !nim){
+alert('Mohon isi Nama dan NIM!');
+return;
+}
+checkTTS();
+userData = {
+nama: nama,
+nim: nim,
+kelas: document.getElementById('kelas').value || '-',
+dosen: document.getElementById('dosen').value || '-',
+mulai: new Date().toISOString()
+};
+document.getElementById('infoNama').textContent = nama;
+document.getElementById('loginSection').style.display = 'none';
+document.getElementById('testSection').style.display = 'block';
+buildQuestionNav();
+renderQuestion();
+startTimer();
+loadSavedAnswers();
+}
+
+function startTimer(){
+timerInterval = setInterval(()=>{
+timeLeft--;
+if(timeLeft <= 0){
+clearInterval(timerInterval);
+alert('⏰ Waktu habis! Jawaban akan dikirim otomatis.');
+submitTest();
+return;
+}
+const m = Math.floor(timeLeft/60);
+const s = timeLeft%60;
+const timerEl = document.getElementById('timer');
+timerEl.textContent = `${String(m).padStart(3,'0')}:${String(s).padStart(2,'0')}`;
+timerEl.className = 'timer';
+if(timeLeft < 300) timerEl.classList.add('warning');
+if(timeLeft < 60) timerEl.classList.add('danger');
+},1000);
+}
+
+function buildQuestionNav(){
+const nav = document.getElementById('questionNav');
+nav.innerHTML = '';
+for(let i=0;i<150;i++){
+const btn = document.createElement('button');
+btn.className = 'q-nav-btn';
+btn.textContent = i+1;
+btn.onclick = ()=>{currentQ=i;renderQuestion()};
+nav.appendChild(btn);
+}
+}
+
+function renderQuestion(){
+stopSpeaking();
+const q = soalData[currentQ];
+const container = document.getElementById('questionContent');
+let sectionTitle = '';
+if(currentQ === 0) sectionTitle = '<div class="section-title"><h2>🎧 Bagian 1: فهم المسموع (Listening)</h2><p>50 Soal - 35 Menit</p></div>';
+else if(currentQ === 50) sectionTitle = '<div class="section-title"><h2>📖 Bagian 2: فهم التراكيب (Grammar)</h2><p>50 Soal - 25 Menit</p></div>';
+else if(currentQ === 100) sectionTitle = '<div class="section-title"><h2>📚 Bagian 3: فهم المقروء (Reading)</h2><p>50 Soal - 55 Menit</p></div>';
+
+let audioBox = '';
+if(q.hasAudio){
+const dialog = dialogData[q.audioId];
+audioBox = `
+<div class="audio-box">
+<div class="audio-icon">🎧</div>
+<div class="audio-title">${dialog.title}</div>
+<button class="btn btn-audio" id="playBtn" data-audio-id="${q.audioId}" onclick="playAudio(${q.audioId})">
+▶️ PUTAR AUDIO
+</button>
+<div class="audio-controls">
+<button class="btn btn-secondary" onclick="stopSpeaking()">⏹️ STOP</button>
+<button class="btn btn-warning" onclick="playAudio(${q.audioId})">🔁 PUTAR ULANG</button>
+</div>
+<button class="btn btn-text" id="toggleBtn_${q.audioId}" onclick="toggleDialogText(${q.audioId})">
+📖 LIHAT TEKS DIALOG
+</button>
+<div class="dialog-text" id="dialogText_${q.audioId}">
+${getDialogTextHTML(q.audioId)}
+</div>
+<div class="audio-info">💡 Dengarkan audio, lalu jawab pertanyaan. Jika audio tidak berbunyi, klik "Lihat Teks Dialog".</div>
+</div>`;
+}
+
+let readingBox = '';
+if(q.reading){
+readingBox = `<div class="reading-box"><div class="arabic-text">${q.reading}</div></div>`;
+}
+
+let optionsHtml = q.o.map((opt,i)=>{
+const checked = answers[currentQ] === i ? 'checked' : '';
+const selected = answers[currentQ] === i ? 'selected' : '';
+return `<div class="option ${selected}" onclick="selectOption(${i})">
+<input type="radio" name="q${currentQ}" value="${i}" ${checked}>
+<label>${String.fromCharCode(65+i)}. ${opt}</label>
+</div>`;
+}).join('');
+
+container.innerHTML = `
+${sectionTitle}
+<div class="question-box">
+<span class="question-number">Soal ${q.n} / 150</span>
+${audioBox}
+${readingBox}
+<div class="question-text">${q.q}</div>
+<div class="options">${optionsHtml}</div>
+</div>`;
+
+document.getElementById('infoSoal').textContent = `${currentQ+1}/150`;
+document.getElementById('progressFill').style.width = ((currentQ+1)/150*100)+'%';
+updateNavButtons();
+window.scrollTo(0,0);
+}
+
+function playAudio(audioId){
+const dialog = dialogData[audioId];
+if(!dialog) return;
+
+// Jika TTS tidak siap, tampilkan teks dialog otomatis
+if(!ttsReady || !arabicVoice){
+const dialogEl = document.getElementById('dialogText_'+audioId);
+const btn = document.getElementById('toggleBtn_'+audioId);
+if(dialogEl){
+dialogEl.classList.add('show');
+if(btn) btn.innerHTML = '🙈 SEMBUNYIKAN TEKS DIALOG';
+}
+alert('⚠️ Audio Arab tidak tersedia di browser Anda. Silakan baca teks dialog yang ditampilkan.');
+return;
+}
+
+speakDialog(dialog.lines);
+}
+
+function selectOption(idx){
+answers[currentQ] = idx;
+saveAnswers();
+renderQuestion();
+}
+
+function nextQuestion(){
+if(currentQ < 149){currentQ++;renderQuestion();}
+else alert('Ini soal terakhir!');
+}
+
+function prevQuestion(){
+if(currentQ > 0){currentQ--;renderQuestion();}
+}
+
+function updateNavButtons(){
+const btns = document.querySelectorAll('.q-nav-btn');
+btns.forEach((btn,i)=>{
+btn.className = 'q-nav-btn';
+if(answers[i] !== null) btn.classList.add('answered');
+if(i === currentQ) btn.classList.add('current');
+});
+}
+
+function showNavModal(){
+const grid = document.getElementById('navGrid');
+grid.innerHTML = '';
+for(let i=0;i<150;i++){
+const btn = document.createElement('button');
+btn.className = 'q-nav-btn';
+btn.textContent = i+1;
+if(answers[i] !== null) btn.classList.add('answered');
+if(i === currentQ) btn.classList.add('current');
+btn.onclick = ()=>{currentQ=i;renderQuestion();closeNavModal()};
+grid.appendChild(btn);
+}
+document.getElementById('navModal').classList.add('active');
+}
+
+function closeNavModal(){
+document.getElementById('navModal').classList.remove('active');
+}
+
+function konfirmasiSubmit(){
+const answered = answers.filter(a=>a!==null).length;
+const unanswered = 150 - answered;
+document.getElementById('confirmText').innerHTML = `
+<p>Anda telah menjawab <strong>${answered}</strong> dari <strong>150</strong> soal.</p>
+<p style="color:${unanswered>0?'#dc3545':'#28a745'}">
+${unanswered>0 ? `⚠️ Masih ada ${unanswered} soal belum dijawab!` : '✅ Semua soal sudah dijawab!'}
+</p>
+<p style="margin-top:10px">Apakah Anda yakin ingin mengirim jawaban?</p>`;
+document.getElementById('confirmModal').classList.add('active');
+}
+
+function closeConfirmModal(){
+document.getElementById('confirmModal').classList.remove('active');
+}
+
+function submitTest(){
+clearInterval(timerInterval);
+stopSpeaking();
+let benar = 0, bag1=0, bag2=0, bag3=0;
+soalData.forEach((q,i)=>{
+if(answers[i] === q.a){
+benar++;
+if(q.s==='فهم المسموع') bag1++;
+else if(q.s==='فهم التراكيب') bag2++;
+else bag3++;
+}
+});
+const nilai = Math.round(benar/150*100);
+const waktuSelesai = new Date().toLocaleString('id-ID');
+const result = {
+userData: userData,
+waktuSelesai: waktuSelesai,
+benar: benar,
+total: 150,
+nilai: nilai,
+bag1: bag1,
+bag2: bag2,
+bag3: bag3,
+answers: answers
+};
+localStorage.setItem('toafl_result_'+userData.nim, JSON.stringify(result));
+document.getElementById('finalScore').textContent = nilai;
+document.getElementById('rNama').textContent = userData.nama;
+document.getElementById('rNim').textContent = userData.nim;
+document.getElementById('rKelas').textContent = userData.kelas;
+document.getElementById('rDosen').textContent = userData.dosen;
+document.getElementById('rBenar').textContent = benar;
+document.getElementById('rWaktu').textContent = waktuSelesai;
+document.getElementById('rBag1').textContent = bag1;
+document.getElementById('rBag2').textContent = bag2;
+document.getElementById('rBag3').textContent = bag3;
+document.getElementById('testSection').style.display = 'none';
+document.getElementById('resultSection').classList.add('active');
+closeConfirmModal();
+}
+
+function saveAnswers(){
+localStorage.setItem('toafl_answers_'+userData.nim, JSON.stringify({answers:answers,timeLeft:timeLeft}));
+}
+
+function loadSavedAnswers(){
+const saved = localStorage.getItem('toafl_answers_'+userData.nim);
+if(saved){
+const data = JSON.parse(saved);
+answers = data.answers;
+timeLeft = data.timeLeft;
+}
+}
+
+function shareToWhatsApp(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+const text = `*📝 HASIL POST-TEST TOAFL*
+━━━━━━━━━━━━━━━
+*Nama:* ${result.userData.nama}
+*NIM:* ${result.userData.nim}
+*Kelas:* ${result.userData.kelas}
+*Dosen:* ${result.userData.dosen}
+━━━━━━━━━━━━━━━
+*Nilai:* ${result.nilai}/100
+*Benar:* ${result.benar}/150
+
+📊 *Detail Per Bagian:*
+• 🎧 فهم المسموع (Listening): ${result.bag1}/50
+• 📖 فهم التراكيب (Grammar): ${result.bag2}/50
+• 📚 فهم المقروء (Reading): ${result.bag3}/50
+
+*Waktu Selesai:* ${result.waktuSelesai}
+━━━━━━━━━━━━━━━
+_Dikirim melalui Aplikasi Post-Test TOAFL_`;
+window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank');
+}
+
+function downloadResult(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+let content = `HASIL POST-TEST TOAFL
+================================
+Nama      : ${result.userData.nama}
+NIM       : ${result.userData.nim}
+Kelas     : ${result.userData.kelas}
+Dosen     : ${result.userData.dosen}
+Waktu     : ${result.waktuSelesai}
+================================
+NILAI     : ${result.nilai}/100
+BENAR     : ${result.benar}/150
+================================
+DETAIL PER BAGIAN:
+• فهم المسموع (Listening)  : ${result.bag1}/50
+• فهم التراكيب (Grammar)   : ${result.bag2}/50
+• فهم المقروء (Reading)    : ${result.bag3}/50
+================================`;
+const blob = new Blob([content],{type:'text/plain'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `Hasil_TOAFL_${result.userData.nim}.txt`;
+a.click();
+}
+
+function downloadJSON(){
+const result = JSON.parse(localStorage.getItem('toafl_result_'+userData.nim));
+const blob = new Blob([JSON.stringify(result,null,2)],{type:'application/json'});
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `Detail_TOAFL_${result.userData.nim}.json`;
+a.click();
+}
+
+function reviewAnswers(){
+let reviewHtml = '<h3>🔍 Review Jawaban</h3>';
+soalData.forEach((q,i)=>{
+const userAns = answers[i];
+const correct = q.a;
+const isCorrect = userAns === correct;
+const status = userAns === null ? '<span class="status-badge" style="background:#ffc107;color:#000">Tidak dijawab</span>' :
+(isCorrect ? '<span class="status-badge status-correct">✓ Benar</span>' : '<span class="status-badge status-wrong">✗ Salah</span>');
+reviewHtml += `
+<div style="background:#f8f9fa;padding:10px;border-radius:8px;margin-bottom:8px;border-right:4px solid ${isCorrect?'#28a745':'#dc3545'}">
+<strong>Soal ${q.n}:</strong> ${q.q} ${status}<br>
+<small>Jawaban Anda: ${userAns!==null?q.o[userAns]:'-'} | Benar: ${q.o[correct]}</small>
+</div>`;
+});
+const modal = document.createElement('div');
+modal.className = 'modal active';
+modal.innerHTML = `<div class="modal-content" style="max-width:700px">${reviewHtml}<button class="btn btn-primary" onclick="this.parentElement.parentElement.remove()">Tutup</button></div>`;
+document.body.appendChild(modal);
+}
+
+window.addEventListener('load', () => checkTTS());
+</script>
+</body>
+</html>
